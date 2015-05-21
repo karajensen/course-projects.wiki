@@ -56,6 +56,8 @@ Make sure you change the settings for the Release Configuration too.
 
 Create a new .cpp file and call it main. This will hold the main loop for both the application and GUI. Add the following code to main.cpp:
 
+**main.cpp**    
+
     #include <memory>
     #include <thread>
     #include <iostream>
@@ -100,3 +102,65 @@ Create a new .cpp file and call it main. This will hold the main loop for both t
     }
 
 If you build and run this you will only see an empty console window you can type in. What you don't see is Qt working on a separate thread which is not blocking you from entering text. If you type exit, both Qt and the application will exit. However as we are using a seperate thread we need more than just a shared bool. Create a new header file called cache.h and add the following changes to the above code:
+
+**cache.h**
+    
+    #include <mutex>
+    
+    /**
+    * Cache item able to be locked across threads
+    */
+    template <typename T> class Lockable
+    {
+    public:
+    
+        /**
+        * Constructor
+        */
+        Lockable() :
+            m_data(T())
+        {
+        }
+    
+        /**
+        * Destructor
+        */
+        virtual ~Lockable()
+        {
+        }
+    
+        /**
+        * Locks the thread to set the data
+        * @param data The data to set
+        */
+        void Set(const T& data)
+        {
+            std::lock_guard<std::mutex> lock(m_mutex);
+            m_data = data;
+        }
+    
+        /**
+        * Locks the thread to get the data
+        * @return a copy of the data
+        */
+        T Get() const
+        {
+            std::lock_guard<std::mutex> lock(m_mutex);
+            return m_data;
+        }
+    
+    private:
+    
+        mutable std::mutex m_mutex;   ///< Mutex for access
+        T m_data;                     ///< Internal data
+    };
+    
+    /**
+    * Manages information sending between the gui and application
+    */
+    struct Cache
+    {
+        Lockable<bool> ApplicationRunning;
+        Lockable<bool> ExampleButton;
+        Lockable<float> ExampleSpinBox;
+    };
