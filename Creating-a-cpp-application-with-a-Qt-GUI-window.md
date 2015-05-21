@@ -421,7 +421,11 @@ Add an object of your form to the qt main function
         return app.exec();
     }
 
-Run QMake again before building as we have added in a private slots section. Any time you change functions in private slots it is a good idea to do this. The private slots allow callbacks to be registered so when the qt button and spin box are interacted with the value can be updated in the shared cache. After building go to Build and then Run. You can use Run to view the design of your form outside the Visual Studio application. Remember once you are happy with the design to update the ui_form.h and moc_form.cpp in the qt folder as these are what the Visual Studio application will use.
+Run QMake again before building as we have added in a private slots section. Any time you change functions in private slots it is a good idea to do this. The private slots allow callbacks to be registered so when the qt button and spin box are interacted with the value can be updated in the shared cache. After building go to Build and then Run. You should see a form like this:
+
+![](http://karajensen.com/Study/qtform.png)
+
+You can use Run to view the design of your form outside the Visual Studio application. Remember once you are happy with the design to update the ui_form.h and moc_form.cpp in the qt folder as these are what the Visual Studio application will use.
 
 Go back to Visual Studio and add the following files in the qt folder to your project:
 
