@@ -268,7 +268,7 @@ Double click the .ui file in the tree hierarchy. You will see a canvas area with
 
 ![](http://karajensen.com/Study/qtgui.png)
 
-Right mouse click the top entry in the tree hierarchy and select new. Choose C++ and then C++ Source File. 
+Click on the Edit button on the left tool bar and then right mouse click the top entry in the tree hierarchy and select new. Choose C++ and then C++ Source File. 
 
 ![](http://karajensen.com/Study/qcreatemain.png)
 
