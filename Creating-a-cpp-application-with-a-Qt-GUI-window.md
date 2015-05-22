@@ -260,7 +260,7 @@ Click Edit on the far left toolbar. Double click on the .pro file in the tree hi
 
 ![](http://karajensen.com/Study/qtinclude.png)
 
-Go to your form.h file. Change the #include <QtWidget> to #include <QtWidgets/QWidget>. 
+Go to your form.h file. Change the #include "QtWidget" to #include "QtWidgets/QWidget". 
 
 ![](http://karajensen.com/Study/qtincludefix.png)
 
