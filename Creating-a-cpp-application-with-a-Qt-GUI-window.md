@@ -8,7 +8,7 @@ Create a new empty visual studio Win32 console application project. Once done, r
 
 > Target Name:               $(ProjectName)
 
-Navigate to where Qt is installed. This will be something like: C:\Qt\Qt5.3.1. Navigate to Qt5.3.1\5.3\msvc2013\plugins. Copy the platforms folder and paste it in the same folder as the .vcxproj files for your new project are. Next navigate to Qt5.3.1\5.3\msvc2013\bin. Copy the following .dlls into the same folder as the .vcxproj files:
+Navigate to where Qt is installed. This will be something like: C:\Qt\Qt5.3.1. Navigate to Qt5.3.1\5.3\msvc2013\plugins. Copy the platforms folder and paste it in the same folder where the .vcxproj files for your new project are. Next navigate to Qt5.3.1\5.3\msvc2013\bin. Copy the following .dlls into the same folder as the .vcxproj files:
 
 > icudt52.dll
 
