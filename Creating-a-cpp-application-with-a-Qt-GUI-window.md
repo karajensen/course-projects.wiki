@@ -341,7 +341,7 @@ Next we need to expose the GUI a little bit so it can be shown and updated. Chan
         /**
         * Called on release of the example button
         */
-        void OnExampleButtonRelease();
+        void OnExampleButtonRelease(void);
     
         /**
         * Called on change of value of the spin box
@@ -419,7 +419,9 @@ Add an object of your form to the qt main function
         return app.exec();
     }
 
-Run QMake again before building as we have added in a private slots section. Any time you change functions in private slots it is a good idea to do this. The private slots allow callbacks to be registered so when the qt button and spin box are interacted with the value can be updated in the shared cache. After building go to Build and then Run. You should see a form like this:
+Run QMake again before building as we have added in a private slots section. Any time you change functions in private slots it is a good idea to do this. The private slots allow callbacks to be registered so when the qt button and spin box are interacted with the value can be updated in the shared cache. Note what is entered inside SLOT() must match the function declaration exactly or you will get errors.
+
+After building go to Build and then Run. You should see a form like this:
 
 ![](http://karajensen.com/Study/qtform.png)
 
