@@ -1,6 +1,6 @@
 To start, install Qt. I have used the 'Qt 5.3.1 with OpenGL' or qt-opensource-windows-x86-msvc2013-5.3.1.exe installer for this tutorial. Depending on the version of Qt it may require different dlls to be packaged with your executable. If you choose to use a different version you may need to experiment to find which dlls you do or don't need.
 
-Create a new visual studio Win32 console application project. Once done, right mouse click on the project name in the Solution Explorer to go to the Property Pages. Under Configuration Properties and then General change the following settings:
+Create a new empty visual studio Win32 console application project. Once done, right mouse click on the project name in the Solution Explorer to go to the Property Pages. Under Configuration Properties and then General change the following settings:
 
 > Output Directory:          $(SolutionDir)$(SolutionName)\
 
